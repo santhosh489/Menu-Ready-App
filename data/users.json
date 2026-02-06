@@ -1,0 +1,17 @@
+[
+    {
+        "username": "admin",
+        "password": "123",
+        "role": "admin"
+    },
+    {
+        "username": "kitchen",
+        "password": "123",
+        "role": "kitchen"
+    },
+    {
+        "username": "user",
+        "password": "123",
+        "role": "customer"
+    }
+]

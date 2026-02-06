@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENU READY - Menu</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .menu-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        @media(max-width: 768px) {
+            .menu-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-panel {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            border: 1px solid #333;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--accent);
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MENU READY</div>
+            <nav>
+                <a href="index.html" class="btn-text">Back to Restaurants</a>
+                <button class="btn-text" onclick="logout()" style="color: var(--danger);">Logout</button>
+            </nav>
+        </header>
+
+        <h1 id="restaurant-name">Menu</h1>
+
+        <div class="menu-layout">
+            <div class="menu-items">
+                <div id="menu-list" class="grid">
+                    <!-- Menu items go here -->
+                </div>
+            </div>
+
+            <aside class="cart-panel">
+                <h3>Your Order</h3>
+                <div id="cart-items">
+                    <p style="color: var(--text-secondary);">Cart is empty</p>
+                </div>
+                <div class="cart-total">Booking Fee: ₹<span id="total-price">0.00</span></div>
+
+                <input type="date" id="booking-date" class="form-input" required>
+                <input type="time" id="booking-time" class="form-input" required>
+                <input type="text" id="customer-name" class="form-input" placeholder="Your Name" required>
+                <button id="book-btn" class="btn" style="width: 100%;">Confirm Booking</button>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--success);">Booking Confirmed!</h2>
+            <p>Show this ID at the reception.</p>
+            <div class="ticket-id" id="booking-id-display">BK-1234</div>
+            <p>Assigned Table: <strong><span id="table-no-display">5</span></strong></p>
+            <button class="btn" onclick="window.location.href='index.html'">Done</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+
+</html>

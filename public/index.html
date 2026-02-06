@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENU READY - Select Restaurant</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MENU READY</div>
+            <nav>
+                <button class="btn-text" onclick="openTrackModal()">Track Order</button>
+                <button class="btn-text" onclick="logout()" style="color: var(--danger);">Logout</button>
+            </nav>
+        </header>
+
+        <section class="hero" style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">Dine Smarter, Not Harder.</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Pre-book your meal and have it ready the moment
+                you arrive.</p>
+        </section>
+
+        <h2>Featured Restaurants</h2>
+        <div id="restaurant-list" class="grid" style="margin-top: 20px;">
+            <!-- Restaurants will be loaded here -->
+            <p>Loading tasty options...</p>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div id="track-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeTrackModal()">&times;</span>
+            <h2>Track Your Order</h2>
+            <input type="text" id="track-id" class="form-input" placeholder="Enter Booking ID (e.g., BK-1234)">
+            <button class="btn" onclick="trackOrder()">Check Status</button>
+            <div id="track-result" style="margin-top: 20px; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+
+</html>
