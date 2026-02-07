@@ -14,14 +14,16 @@ const PORT = process.env.PORT || 3000;
 connectDB();
 
 // Middleware
-app.use(express.static('public'));
 app.use(bodyParser.json());
 app.use(cors());
 
-// Redirect root to login
+// Redirect root to login BEFORE static files
 app.get('/', (req, res) => {
     res.redirect('/login.html');
 });
+
+// Static Files
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Data Files (For Seeding Only)
 const DATA_DIR = path.join(__dirname, 'data');
